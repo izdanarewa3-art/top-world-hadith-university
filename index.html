@@ -34,24 +34,23 @@ input,select{background:#02120a;color:#fff;border:1px solid #d4af37;padding:13px
 .badge{padding:5px 12px;border-radius:20px;font-weight:bold;font-size:12px;color:#000}
 .sahih{background:#16a34a;color:#fff}.hasan{background:#f7a600}.daif{background:#b91c1c;color:#fff}.unknown{background:#5a6b60;color:#fff}
 .gradefoot{text-align:center;font-weight:900;font-size:17px;padding:10px;border-radius:12px;margin-top:10px}
-.arabic{font-family:'Amiri',serif;font-size:22px;line-height:2;text-align:right;direction:rtl;color:#1d4ed8}
-.hadith{line-height:1.7}
+.arabic{font-family:'Amiri',serif;font-size:30px;line-height:2.6;word-spacing:8px;text-align:right;direction:rtl;color:#1e3a8a;background:#eff6ff;border:2px solid #93c5fd;border-radius:14px;padding:18px 14px;margin:12px 0}
+.hadith{line-height:1.9;font-size:16px}
 .hausa{background:#fff8dc;border:1px solid #d4af37;border-radius:12px;padding:12px;line-height:1.7;color:#222}
 .tabs{display:flex;gap:14px;font-weight:bold;margin:14px 0;overflow-x:auto;white-space:nowrap}
 .tabs span{cursor:pointer;color:#d6e8da;padding-bottom:6px}.tabs .on{color:#ffd95e;border-bottom:3px solid #ffd95e}
 .chip{display:inline-block;background:#14532d;border:1px solid #ffd95e;border-radius:20px;padding:8px 14px;margin:4px;cursor:pointer}
-.mushaf{background:linear-gradient(180deg,#fffbe8,#fdf0c0);color:#222;border:4px double #d4af37;border-radius:16px;padding:22px 18px}
+.mushaf{background:radial-gradient(circle at top left,#fff7ed,transparent 40%),radial-gradient(circle at bottom right,#fef3c7,transparent 40%),linear-gradient(180deg,#fffef5,#fdf6d8);color:#222;border:4px double #d97706;border-radius:16px;padding:22px 18px}
 .mushaf .hadith{color:#333}.mushaf .small{color:#666}
-.hitem{border-bottom:2px solid #e5d9a8;padding:16px 0}
-.hitem:last-child{border-bottom:0}
+.hitem{background:#fffef5;border:2px solid #d4af37;border-radius:16px;padding:16px;margin:16px 0;box-shadow:0 4px 14px rgba(0,0,0,.12)}
 .pageno{text-align:center;font-weight:bold;color:#8a6d1f;border-top:1px solid #d4af37;padding-top:10px;margin-top:6px}
 .pagebar{position:sticky;bottom:78px;background:#02120a;padding:10px 0}
-.surahhead{text-align:center;border:3px double #0a6b2d;border-radius:14px;padding:12px;margin-bottom:14px;background:#eaf7ec}
-.surahhead .arname{font-family:'Amiri Quran',serif;font-size:34px;color:#0a6b2d;line-height:1.6}
-.bismillah{font-family:'Amiri Quran',serif;font-size:30px;line-height:2;text-align:center;color:#0a6b2d;margin:10px 0 16px}
+.surahhead{text-align:center;border:3px double #c2410c;border-radius:14px;padding:12px;margin-bottom:14px;background:#fff7ed}
+.surahhead .arname{font-family:'Amiri Quran',serif;font-size:34px;color:#c2410c;line-height:1.6}
+.bismillah{font-family:'Amiri Quran',serif;font-size:34px;line-height:2;text-align:center;color:#c2410c;margin:10px 0 16px}
 .quranbox{text-align:right;direction:rtl}
-.ayah{font-family:'Amiri Quran',serif;font-size:28px;line-height:2.4;text-align:right;direction:rtl;color:#0a6b2d}
-.ayahno{font-family:'Amiri',serif;color:#b8860b;font-size:20px;white-space:nowrap}
+.ayah{font-family:'Amiri Quran',serif;font-size:32px;line-height:2.6;word-spacing:6px;text-align:right;direction:rtl;color:#111}
+.ayahno{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border:2px solid #ea580c;border-radius:50%;background:#fff7ed;color:#c2410c;font-family:'Amiri',serif;font-size:18px;font-weight:bold;vertical-align:middle;margin:0 4px;box-shadow:0 0 0 3px #ffedd5}
 a{color:#ffd95e}
 </style></head><body>
 <button id="installBtn" onclick="installApp()" style="position:fixed;right:8px;top:10px;z-index:99;border-radius:18px;padding:9px 11px;font-size:13px;box-shadow:0 0 18px rgba(255,217,94,.7)">📲 Install App</button>
@@ -305,7 +304,7 @@ let j=await getJSON("https://api.alquran.cloud/v1/surah/"+n+"/"+ed);
 let ayahs=j.data.ayahs.map((a,i)=>{
 let t=a.text;
 if(i==0&&n!=1&&n!=9)t=cireBismillah(t);
-return '<span class="ayah">﴿ '+t+' ﴾ <span class="ayahno">﴿'+arNum(a.numberInSurah)+'﴾</span> </span>'}).join("");
+return '<span class="ayah">'+t+' <span class="ayahno">'+arNum(a.numberInSurah)+'</span> </span>'}).join("");
 $("surahbody").innerHTML='<div class="mushaf">'+
 '<div class="surahhead"><div class="arname">'+(arname||"")+'</div>'+
 '<b>'+n+". "+name+'</b><p class="small">Kiraa: '+label+'</p></div>'+
