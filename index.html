@@ -5,6 +5,7 @@
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#052e16">
 <script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js')</script>
+<link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
 body{background:linear-gradient(180deg,#02120a,#052e16 45%,#02120a);color:#fff;font-family:Arial;margin:0;padding:0 14px 95px;min-height:100vh}
@@ -33,21 +34,24 @@ input,select{background:#02120a;color:#fff;border:1px solid #d4af37;padding:13px
 .badge{padding:5px 12px;border-radius:20px;font-weight:bold;font-size:12px;color:#000}
 .sahih{background:#16a34a;color:#fff}.hasan{background:#f7a600}.daif{background:#b91c1c;color:#fff}.unknown{background:#5a6b60;color:#fff}
 .gradefoot{text-align:center;font-weight:900;font-size:17px;padding:10px;border-radius:12px;margin-top:10px}
-.arabic{font-size:21px;line-height:1.9;text-align:right;direction:rtl}
+.arabic{font-family:'Amiri',serif;font-size:22px;line-height:2;text-align:right;direction:rtl;color:#1d4ed8}
 .hadith{line-height:1.7}
 .hausa{background:#fff8dc;border:1px solid #d4af37;border-radius:12px;padding:12px;line-height:1.7;color:#222}
 .tabs{display:flex;gap:14px;font-weight:bold;margin:14px 0;overflow-x:auto;white-space:nowrap}
 .tabs span{cursor:pointer;color:#d6e8da;padding-bottom:6px}.tabs .on{color:#ffd95e;border-bottom:3px solid #ffd95e}
 .chip{display:inline-block;background:#14532d;border:1px solid #ffd95e;border-radius:20px;padding:8px 14px;margin:4px;cursor:pointer}
 .mushaf{background:linear-gradient(180deg,#fffbe8,#fdf0c0);color:#222;border:4px double #d4af37;border-radius:16px;padding:22px 18px}
-.mushaf .arabic{color:#111;font-size:23px;line-height:2}
 .mushaf .hadith{color:#333}.mushaf .small{color:#666}
 .hitem{border-bottom:2px solid #e5d9a8;padding:16px 0}
 .hitem:last-child{border-bottom:0}
 .pageno{text-align:center;font-weight:bold;color:#8a6d1f;border-top:1px solid #d4af37;padding-top:10px;margin-top:6px}
 .pagebar{position:sticky;bottom:78px;background:#02120a;padding:10px 0}
-.ayah{font-size:26px;line-height:2.2;text-align:right;direction:rtl;color:#111}
-.ayahno{color:#8a6d1f;font-size:18px}
+.surahhead{text-align:center;border:3px double #0a6b2d;border-radius:14px;padding:12px;margin-bottom:14px;background:#eaf7ec}
+.surahhead .arname{font-family:'Amiri Quran',serif;font-size:34px;color:#0a6b2d;line-height:1.6}
+.bismillah{font-family:'Amiri Quran',serif;font-size:30px;line-height:2;text-align:center;color:#0a6b2d;margin:10px 0 16px}
+.quranbox{text-align:right;direction:rtl}
+.ayah{font-family:'Amiri Quran',serif;font-size:28px;line-height:2.4;text-align:right;direction:rtl;color:#0a6b2d}
+.ayahno{font-family:'Amiri',serif;color:#b8860b;font-size:20px;white-space:nowrap}
 a{color:#ffd95e}
 </style></head><body>
 <button id="installBtn" onclick="installApp()" style="position:fixed;right:8px;top:10px;z-index:99;border-radius:18px;padding:9px 11px;font-size:13px;box-shadow:0 0 18px rgba(255,217,94,.7)">📲 Install App</button>
@@ -150,6 +154,7 @@ a{color:#ffd95e}
 const API="https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/";
 const $=id=>document.getElementById(id);
 const PERPAGE=5;
+const arNum=n=>String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
 let BOOKS=[
 ["bukhari","Sahih al-Bukhari","صحيح البخاري","Imam al-Bukhari"],
 ["muslim","Sahih Muslim","صحيح مسلم","Imam Muslim"],
@@ -208,7 +213,8 @@ sata:["stealing","thief"],zina:["adultery"],adalci:["justice"],
 zalunci:["oppression"],tafiya:["journey","travel"],cuta:["disease","illness"]};
 function showPage(id){document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
 $(id).classList.add("active");
-$("installBtn").style.display=id=="home"?"block":"none";
+let standalone=window.matchMedia("(display-mode: standalone)").matches;
+$("installBtn").style.display=(id=="home"&&!standalone)?"block":"none";
 window.scrollTo(0,0)}
 function navGo(id,i){document.querySelectorAll(".nav span").forEach((s,n)=>s.classList.toggle("on",n==i));showPage(id)}
 function gradeOf(book,h){
@@ -234,7 +240,7 @@ let hid="hausa"+cardNo;
 return '<div class="hitem"><div class="row"><b>'+bookName+" "+(h.hadithnumber||"")+"</b>"+
 '<span class="badge '+gr[1]+'">'+gr[2]+" "+gr[0]+"</span></div>"+
 '<p class="small">Bangare: '+(bangare||"SUNNI")+"</p>"+
-(ara?'<p class="arabic">'+ara+"</p>":"")+
+(ara?'<p class="arabic">(( '+ara+" ))</p>":"")+
 '<p class="hadith">'+(h.text||"")+"</p>"+
 '<button class="dark" onclick="fassaraHausa(\''+hid+'\',this)" data-text="'+encodeURIComponent(h.text||"")+'">🇳🇬 Fassara Hausa</button>'+
 '<div id="'+hid+'"></div>'+
@@ -281,19 +287,31 @@ $("surahbody").innerHTML="";
 try{
 let j=await getJSON("https://api.alquran.cloud/v1/meta");
 $("surahlist").innerHTML=j.data.surahs.references.map((s,i)=>
-'<div class="card row '+["c1","c2","c3","c4"][i%4]+'" onclick="openSurah('+s.number+',\''+s.englishName.replace(/'/g,"")+'\')" style="cursor:pointer">'+
+'<div class="card row '+["c1","c2","c3","c4"][i%4]+'" onclick="openSurah('+s.number+',\''+s.englishName.replace(/'/g,"")+'\',\''+s.name+'\')" style="cursor:pointer">'+
 '<span><b>'+s.number+". "+s.englishName+'</b><br><span class="small">'+s.englishNameTranslation+" • Ayoyi "+s.numberOfAyahs+'</span></span>'+
 '<span style="font-size:22px">'+s.name+'</span></div>').join("")}
 catch(e){$("surahlist").innerHTML="Bai loda ba"}}
-async function openSurah(n,name){
+function cireBismillah(text){
+let plain=text.replace(/[\u064B-\u065F\u0670]/g,"");
+if(plain.startsWith("بسم")){
+let words=text.trim().split(/\s+/);
+return words.slice(4).join(" ")}
+return text}
+async function openSurah(n,name,arname){
 let ed=$("qiraat").value,label=$("qiraat").selectedOptions[0].text;
 $("surahbody").innerHTML='<div class="mushaf">Ina bude '+name+"...</div>";
 try{
 let j=await getJSON("https://api.alquran.cloud/v1/surah/"+n+"/"+ed);
-$("surahbody").innerHTML='<div class="mushaf"><h2 style="text-align:center">'+name+
-'</h2><p class="small" style="text-align:center">Kiraa: '+label+'</p>'+
-j.data.ayahs.map(a=>'<span class="ayah">'+a.text+' <span class="ayahno">﴿'+a.numberInSurah+'﴾</span> </span>').join("")+
-'<div class="pageno">— Sura '+n+" —</div></div>";
+let ayahs=j.data.ayahs.map((a,i)=>{
+let t=a.text;
+if(i==0&&n!=1&&n!=9)t=cireBismillah(t);
+return '<span class="ayah">﴿ '+t+' ﴾ <span class="ayahno">﴿'+arNum(a.numberInSurah)+'﴾</span> </span>'}).join("");
+$("surahbody").innerHTML='<div class="mushaf">'+
+'<div class="surahhead"><div class="arname">'+(arname||"")+'</div>'+
+'<b>'+n+". "+name+'</b><p class="small">Kiraa: '+label+'</p></div>'+
+(n!=9?'<div class="bismillah">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div>':"")+
+'<div class="quranbox">'+ayahs+'</div>'+
+'<div class="pageno">— ['+(arname||name)+" • Sura "+n+" ] —</div></div>";
 $("surahbody").scrollIntoView()}
 catch(e){$("surahbody").innerHTML='<div class="mushaf">Kiraar '+label+' ba ta loda ba. Ka gwada Hafs ko Warsh.</div>'}}
 async function openReader(id){
@@ -398,6 +416,7 @@ catch(e){$("libresults").innerHTML="Bai loda ba"}}
 let deferredInstall=null;
 window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredInstall=e});
 window.addEventListener("appinstalled",()=>{$("installBtn").style.display="none"});
+if(window.matchMedia("(display-mode: standalone)").matches)$("installBtn").style.display="none";
 async function installApp(){
 if(deferredInstall){deferredInstall.prompt();
 let r=await deferredInstall.userChoice;
