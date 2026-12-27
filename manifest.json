@@ -10,7 +10,7 @@
   "icons": [
     {
       "src": "IMG-20261225-WA0113.webp",
-      "sizes": "512x512",
+      "sizes": "any",
       "type": "image/webp",
       "purpose": "any"
     }
