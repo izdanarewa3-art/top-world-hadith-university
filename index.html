@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TOP WORLD HADITH UNIVERSITY</title>
+<link rel="icon" href="IMG-20261225-WA0113.webp">
+<link rel="manifest" href="manifest-hadith.json">
+<meta name="theme-color" content="#052e16">
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js')</script>
+<style>
+*{box-sizing:border-box}
+body{background:linear-gradient(180deg,#02120a,#052e16 45%,#02120a);color:#fff;font-family:Arial;margin:0;padding:0 14px 95px;min-height:100vh}
+h1{font-size:22px;margin:6px 0}
+.card{background:linear-gradient(145deg,#052e16,#0f5132);border:1px solid #d4af37;border-radius:20px;padding:16px;margin:12px 0;box-shadow:0 6px 20px rgba(0,0,0,.45)}
+.gold{color:#ffd95e}
+button{background:linear-gradient(90deg,#ffd95e,#d4af37);color:#000;border:0;padding:11px 16px;border-radius:22px;font-weight:bold;margin:4px}
+.dark{background:#14532d;color:#fff;border:1px solid #d4af37}
+input,select{background:#02120a;color:#fff;border:1px solid #d4af37;padding:13px;border-radius:14px;width:90%;margin:5px 0;font-size:15px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.small{color:#d6e8da;font-size:13px}
+.nav{position:fixed;bottom:0;left:0;right:0;background:linear-gradient(90deg,#02120a,#052e16,#02120a);display:flex;justify-content:space-around;padding:10px 2px 14px;border-top:2px solid #d4af37;z-index:9}
+.nav span{cursor:pointer;font-size:11px;text-align:center;color:#d6e8da;min-width:48px}
+.nav .on{color:#ffd95e;font-weight:bold}
+.page{display:none}.active{display:block}
+.logo{text-align:center;margin:16px 0}
+.logo img{width:220px;height:220px;border-radius:50%;object-fit:cover;border:4px solid #ffd95e;box-shadow:0 0 35px rgba(255,217,94,.55)}
+.logo h1{font-size:24px;letter-spacing:1px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.book{cursor:pointer;text-align:center}
+.book div{font-size:42px;margin-bottom:8px}
+.c1{background:linear-gradient(145deg,#052e16,#14532d);border:2px solid #d4af37}
+.c2{background:linear-gradient(145deg,#14532d,#166534);border:2px solid #ffd95e}
+.c3{background:linear-gradient(145deg,#052e16,#0f5132);border:2px solid #d4af37}
+.c4{background:linear-gradient(145deg,#713f12,#a16207);border:2px solid #ffd95e}
+.badge{padding:5px 12px;border-radius:20px;font-weight:bold;font-size:12px;color:#000}
+.sahih{background:#16a34a;color:#fff}.hasan{background:#f7a600}.daif{background:#b91c1c;color:#fff}.unknown{background:#5a6b60;color:#fff}
+.gradefoot{text-align:center;font-weight:900;font-size:17px;padding:10px;border-radius:12px;margin-top:10px}
+.arabic{font-size:21px;line-height:1.9;text-align:right;direction:rtl}
+.hadith{line-height:1.7}
+.hausa{background:#fff8dc;border:1px solid #d4af37;border-radius:12px;padding:12px;line-height:1.7;color:#222}
+.tabs{display:flex;gap:14px;font-weight:bold;margin:14px 0;overflow-x:auto;white-space:nowrap}
+.tabs span{cursor:pointer;color:#d6e8da;padding-bottom:6px}.tabs .on{color:#ffd95e;border-bottom:3px solid #ffd95e}
+.chip{display:inline-block;background:#14532d;border:1px solid #ffd95e;border-radius:20px;padding:8px 14px;margin:4px;cursor:pointer}
+.mushaf{background:linear-gradient(180deg,#fffbe8,#fdf0c0);color:#222;border:4px double #d4af37;border-radius:16px;padding:22px 18px}
+.mushaf .arabic{color:#111;font-size:23px;line-height:2}
+.mushaf .hadith{color:#333}.mushaf .small{color:#666}
+.hitem{border-bottom:2px solid #e5d9a8;padding:16px 0}
+.hitem:last-child{border-bottom:0}
+.pageno{text-align:center;font-weight:bold;color:#8a6d1f;border-top:1px solid #d4af37;padding-top:10px;margin-top:6px}
+.pagebar{position:sticky;bottom:78px;background:#02120a;padding:10px 0}
+.ayah{font-size:26px;line-height:2.2;text-align:right;direction:rtl;color:#111}
+.ayahno{color:#8a6d1f;font-size:18px}
+a{color:#ffd95e}
+</style></head><body>
+<button id="installBtn" onclick="installApp()" style="position:fixed;right:8px;top:10px;z-index:99;border-radius:18px;padding:9px 11px;font-size:13px;box-shadow:0 0 18px rgba(255,217,94,.7)">📲 Install App</button>
+
+<div id="home" class="page active">
+<div class="logo"><img src="IMG-20261225-WA0113.webp" alt="TOP WORLD HADITH UNIVERSITY">
+<h1>TOP WORLD <span class="gold">HADITH</span> UNIVERSITY</h1>
+<p class="gold">Jami'ar Ilimin Duk Hadisan Duniya</p>
+<p style="font-size:20px">جامعة الحديث العالمية</p></div>
+<div style="text-align:center;margin:14px 0"><img src="IMG-20261226-WA0054.webp" alt="Ibrahim" style="width:88%;max-width:420px;border-radius:22px;border:3px solid #ffd95e;box-shadow:0 0 30px rgba(255,217,94,.45)"></div>
+<div class="grid">
+<div class="card book c1" onclick="navGo('quranpage',1);loadSurahs()"><div>🕌</div><b>Al-Qur'ani</b><br><span class="small">Hafs, Warsh, Qalun, Duri</span></div>
+<div class="card book c2" onclick="navGo('hadithpage',2)"><div>📖</div><b>Hadisi</b><br><span class="small">Bukhari, Muslim, Abu Dawud</span></div>
+<div class="card book c3" onclick="libQuick('seerah prophet biography')"><div>🌙</div><b>Sirah</b><br><span class="small">Tarihin Annabi ﷺ</span></div>
+<div class="card book c4" onclick="libQuick('fiqh islamic law')"><div>⚖️</div><b>Fiqihu</b><br><span class="small">Hanafi, Maliki, Shafi'i, Hanbali</span></div>
+</div>
+<div class="card"><b>🔍 Nema kamar Google</b>
+<p class="small">Ka rubuta ma'ana da Hausa, misali: kasuwa, riba, hakuri</p>
+<div class="row"><input id="aiq" placeholder="Kawo min hadisi akan..." style="width:68%">
+<button onclick="aiSearch()">Nema</button></div>
+<div>
+<span class="chip" onclick="quick('kasuwa')">Kasuwa</span>
+<span class="chip" onclick="quick('hakuri')">Hakuri</span>
+<span class="chip" onclick="quick('sallah')">Sallah</span>
+<span class="chip" onclick="quick('riba')">Riba</span>
+<span class="chip" onclick="quick('aure')">Aure</span>
+</div><div id="airesults"></div></div>
+</div>
+
+<div id="hadithpage" class="page"><h1 style="margin-top:14px">📖 Littattafan Hadisi</h1>
+<div class="tabs">
+<span class="on" onclick="cat('sunni',this)">Sunni</span>
+<span onclick="cat('shia',this)">Shi'a</span>
+<span onclick="cat('madhhab',this)">Mazhabobi</span>
+<span onclick="navGo('tariqapage',3)">Dariku</span></div>
+<div id="catnote" class="small"></div>
+<div class="grid" id="booklist"></div>
+<div id="extralist"></div>
+</div>
+
+<div id="quranpage" class="page"><h1 style="margin-top:14px">🕌 Al-Qur'ani</h1>
+<div class="card c1"><b>Zabi Kira'arka</b>
+<select id="qiraat" onchange="loadSurahs()">
+<option value="quran-uthmani">Hafs an Asim</option>
+<option value="ar.warsh">Warsh an Nafi</option>
+<option value="ar.qalun">Qalun an Nafi</option>
+<option value="ar.duri">Ad-Duri an Abi Amr</option>
+<option value="ar.shuba">Shu'ba an Asim</option>
+<option value="ar.susi">As-Susi an Abi Amr</option>
+<option value="ar.bazzi">Al-Bazzi an Ibn Kathir</option>
+<option value="ar.qunbul">Qunbul an Ibn Kathir</option>
+</select></div>
+<div id="surahlist">Ina kawo surori...</div>
+<div id="surahbody"></div></div>
+
+<div id="readerpage" class="page">
+<div class="row" style="margin-top:14px">
+<span onclick="navGo('hadithpage',2)" style="font-size:26px;cursor:pointer">‹</span>
+<b id="readertitle"></b><span class="small" id="readerbangare"></span></div>
+<p class="small" id="readerprog" style="text-align:center"></p>
+<div id="readerbody"><div class="mushaf">Ina bude littafin...</div></div>
+<div class="pagebar">
+<div class="row">
+<button class="dark" style="flex:1;padding:16px" onclick="readerMove(-1)">‹ Shafi na Baya</button>
+<button style="flex:1;padding:16px" onclick="readerMove(1)">Shafi na Gaba ›</button></div>
+<div class="row"><input id="gotono" type="number" placeholder="Lambar hadisi" style="width:55%">
+<button class="dark" onclick="readerGoto()">Je zuwa</button>
+<button class="dark" onclick="readerStart()">↺ Farko</button></div>
+</div></div>
+
+<div id="librarypage" class="page"><h1 style="margin-top:14px">📚 Babban Laburare</h1>
+<div class="card c1">
+<div class="row"><input id="libq" placeholder="Sunan littafi ko malami" style="width:68%">
+<button onclick="searchLibrary()">Nema</button></div>
+<div>
+<span class="chip" onclick="libQuick('seerah prophet biography')">Sirah</span>
+<span class="chip" onclick="libQuick('fiqh islamic law')">Fiqihu</span>
+<span class="chip" onclick="libQuick('fatwa')">Fatawa</span>
+<span class="chip" onclick="libQuick('sufism tasawwuf')">Sufaye</span>
+<span class="chip" onclick="libQuick('tafsir quran')">Tafsiri</span>
+</div></div>
+<div id="libresults"></div></div>
+
+<div id="tariqapage" class="page"><h1 style="margin-top:14px">📿 Dariku</h1>
+<div id="tariqalist"></div></div>
+
+<div id="about" class="page"><h1 style="margin-top:14px">🏛️ Game da Jami'ar</h1>
+<div class="logo"><img src="IMG-20261225-WA0113.webp" style="width:180px;height:180px"></div>
+<div class="card"><b>TOP WORLD HADITH UNIVERSITY</b>
+<p class="hadith">Qur'ani, hadisi, sirah, fiqihu, mazhabobi, dariku, babban laburare.</p></div></div>
+
+<div class="nav">
+<span class="on" onclick="navGo('home',0)">🏠<br>Home</span>
+<span onclick="navGo('quranpage',1);loadSurahs()">🕌<br>Qur'ani</span>
+<span onclick="navGo('hadithpage',2)">📖<br>Hadisi</span>
+<span onclick="navGo('librarypage',3)">📚<br>Laburare</span>
+<span onclick="navGo('about',4)">🏛️<br>Jami'a</span></div>
+
+<script>
+const API="https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/";
+const $=id=>document.getElementById(id);
+const PERPAGE=5;
+let BOOKS=[
+["bukhari","Sahih al-Bukhari","صحيح البخاري","Imam al-Bukhari"],
+["muslim","Sahih Muslim","صحيح مسلم","Imam Muslim"],
+["abudawud","Sunan Abi Dawud","سنن أبي داود","Imam Abu Dawud"],
+["tirmidhi","Jami' at-Tirmidhi","جامع الترمذي","Imam at-Tirmidhi"],
+["nasai","Sunan an-Nasa'i","سنن النسائي","Imam an-Nasa'i"],
+["ibnmajah","Sunan Ibn Majah","سنن ابن مajah","Imam Ibn Majah"],
+["malik","Muwatta Malik","موطأ مالك","Imam Malik"],
+["nawawi","40 Hadith Nawawi","الأربعون النووية","Imam an-Nawawi"],
+["qudsi","40 Hadith Qudsi","الأربعون القدسية","Hadith Qudsi"],
+["dehlawi","40 Hadith Dehlawi","أربعون الدهلوي","Shah Waliullah Dehlawi"]];
+let SHIA=[
+["Al-Kafi","الكافي","Al-Kulayni","Al-Kafi-Kulayni"],
+["Man La Yahduruhu al-Faqih","من لا يحضره الفقيه","Ibn Babawayh","Man-La-Yahduruhu-al-Faqih-Saduq"],
+["Tahdhib al-Ahkam","تهذيب الأحكام","At-Tusi","Tahdhib-al-Ahkam-Tusi"],
+["Al-Istibsar","الاستبصار","At-Tusi","Al-Istibsar-Tusi"],
+["Nahj al-Balagha","نهج البلاغة","Sharif ar-Radi","Nahj-al-Balagha-Radi"],
+["Bihar al-Anwar","بحار الأنوار","Al-Majlisi","Bihar-al-Anwar-Majlisi"]];
+let MADHHAB=[
+["Hanafi","Al-Hidaya, Fatawa Alamgiri","Imam Abu Hanifa"],
+["Maliki","Al-Mudawwana, Mukhtasar Khalil","Imam Malik"],
+["Shafi'i","Al-Umm, Minhaj at-Talibin","Imam ash-Shafi'i"],
+["Hanbali","Al-Mughni, Zad al-Mustaqni","Imam Ahmad ibn Hanbal"],
+["Zahiri","Al-Muhalla","Ibn Hazm"],
+["Zaydi","Musnad Zayd ibn Ali","Zayd ibn Ali"],
+["Ibadi","Musnad ar-Rabi ibn Habib","Ar-Rabi ibn Habib"],
+["Ja'fari","Shara'i al-Islam","Al-Muhaqqiq al-Hilli"]];
+let TARIQA=[
+["Qadiriyya","القادرية","Abdul Qadir al-Jilani","Futuh al-Ghayb","qadiriyya abdul qadir jilani"],
+["Tijjaniyya","التجانية","Ahmad at-Tijani","Jawahir al-Ma'ani","tijaniyya ahmad tijani"],
+["Shadhiliyya","الشاذلية","Abu al-Hasan ash-Shadhili","Hizb al-Bahr","shadhiliyya"],
+["Naqshbandiyya","النقشبندية","Bahauddin Naqshband","Maktubat Imam Rabbani","naqshbandi"],
+["Chishtiyya","الجشتية","Muinuddin Chishti","Kashf al-Mahjub","chishti sufism"],
+["Suhrawardiyya","السهروردية","As-Suhrawardi","Awarif al-Ma'arif","suhrawardi"],
+["Rifa'iyya","الرفاعية","Ahmad ar-Rifa'i","Al-Burhan al-Mu'ayyad","rifaiyya"],
+["Mouridiyya","المريدية","Amadou Bamba","Qasa'id Amadou Bamba","mouride amadou bamba"],
+["Sanusiyya","السنوسية","Muhammad as-Sanusi","As-Salsabil al-Mu'in","sanusiyya"],
+["Khalwatiyya","الخلوتية","Umar al-Khalwati","Risala al-Khalwatiyya","khalwatiyya"]];
+let cache={};
+let reader={book:null,name:"",bangare:"SUNNI",list:[],ara:{},page:0};
+let TOPICS={
+kasuwa:["market","trade","buying","selling","merchant"],
+riba:["usury","interest","riba"],bashi:["debt","loan"],
+hakuri:["patience","patient"],sallah:["prayer","pray"],
+azumi:["fasting","fast"],sadaka:["charity","alms"],
+aure:["marriage","marry","wife"],imani:["faith"],
+niyyah:["intention"],niya:["intention"],zakat:["zakat"],zakka:["zakat"],
+hajji:["hajj"],ilimi:["knowledge"],gaskiya:["truth"],
+karya:["lying","lie"],iyaye:["parents","mother","father"],
+uwa:["mother"],uba:["father"],makwabci:["neighbor"],
+abinci:["food","eat"],ruwa:["water"],mutuwa:["death","die"],
+aljanna:["paradise"],wuta:["hellfire","hell"],rahma:["mercy"],
+soyayya:["love"],kudi:["wealth","money"],yaki:["fighting"],
+alwala:["ablution","wudu"],giya:["wine","alcohol"],
+sata:["stealing","thief"],zina:["adultery"],adalci:["justice"],
+zalunci:["oppression"],tafiya:["journey","travel"],cuta:["disease","illness"]};
+function showPage(id){document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+$(id).classList.add("active");
+$("installBtn").style.display=id=="home"?"block":"none";
+window.scrollTo(0,0)}
+function navGo(id,i){document.querySelectorAll(".nav span").forEach((s,n)=>s.classList.toggle("on",n==i));showPage(id)}
+function gradeOf(book,h){
+if(book=="bukhari"||book=="muslim")return ["SAHIH","sahih","🟢"];
+let g=((h.grades&&h.grades[0]&&h.grades[0].grade)||"").toLowerCase();
+if(g.includes("sahih"))return ["SAHIH","sahih","🟢"];
+if(g.includes("hasan"))return ["HASAN","hasan","🟡"];
+if(g.includes("daif")||g.includes("weak"))return ["DA'IF","daif","🔴"];
+return ["BA A TANTANCE BA","unknown","⚪"]}
+function dalili(book,h){
+if(book=="bukhari")return "✅ Imam al-Bukhari ya saka shi a Sahih dinsa, SAHIH.";
+if(book=="muslim")return "✅ Imam Muslim ya saka shi a Sahih dinsa, SAHIH.";
+if(!h.grades||!h.grades.length)return "⚪ Dalili bai zo a maajiya ba.";
+return h.grades.map(g=>{
+let gl=g.grade.toLowerCase();
+let icon=gl.includes("sahih")||gl.includes("hasan")?"✅ Wanda ya inganta: ":
+gl.includes("daif")||gl.includes("weak")?"❌ Wanda ya raunana: ":"• ";
+return icon+"<b>"+g.name+"</b>: "+g.grade}).join("<br>")}
+let cardNo=0;
+function hadithItem(bookName,book,h,bangare,ara){
+let gr=h._grade||gradeOf(book,h);cardNo++;
+let hid="hausa"+cardNo;
+return '<div class="hitem"><div class="row"><b>'+bookName+" "+(h.hadithnumber||"")+"</b>"+
+'<span class="badge '+gr[1]+'">'+gr[2]+" "+gr[0]+"</span></div>"+
+'<p class="small">Bangare: '+(bangare||"SUNNI")+"</p>"+
+(ara?'<p class="arabic">'+ara+"</p>":"")+
+'<p class="hadith">'+(h.text||"")+"</p>"+
+'<button class="dark" onclick="fassaraHausa(\''+hid+'\',this)" data-text="'+encodeURIComponent(h.text||"")+'">🇳🇬 Fassara Hausa</button>'+
+'<div id="'+hid+'"></div>'+
+'<p class="small"><b>Dalili da Malamai:</b><br>'+(h._dalili||dalili(book,h))+"</p>"+
+'<div class="gradefoot '+gr[1]+'">'+gr[2]+" "+gr[0]+"</div></div>"}
+async function translateHausa(text){
+try{
+let r=await fetch("https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=ha&dt=t&q="+encodeURIComponent(text));
+let j=await r.json();
+return j[0].map(x=>x[0]).join("")}
+catch(e){return text}}
+async function fassaraHausa(id,btn){
+let el=$(id);
+el.innerHTML="<p class='small'>Ina fassara...</p>";
+let out=await translateHausa(decodeURIComponent(btn.dataset.text));
+el.innerHTML='<div class="hausa"><b>Hausa:</b><br>'+out+'<br><span class="small">Fassarar naura ce</span></div>'}
+function cat(c,el){el.parentNode.querySelectorAll("span").forEach(s=>s.classList.remove("on"));el.classList.add("on");
+let colors=["c1","c2","c3","c4"];
+if(c=="sunni"){$("catnote").innerText="Danna littafi ka karanta kamar pepa.";
+$("extralist").innerHTML="";
+$("booklist").innerHTML=BOOKS.map((b,i)=>
+'<div class="card book '+colors[i%4]+'" onclick="openReader(\''+b[0]+'\')"><div>📖</div><b>'+b[1]+'</b><br><span style="font-size:18px">'+b[2]+'</span><br><span class="small">'+b[3]+'</span></div>').join("")}
+if(c=="shia"){$("catnote").innerText="Bangaren Shi'a daban.";
+$("booklist").innerHTML="";
+$("extralist").innerHTML=SHIA.map((b,i)=>
+'<div class="card '+colors[i%4]+'" onclick="openShiaReader('+i+')" style="cursor:pointer"><div class="row"><b>📖 '+b[0]+'</b><span>'+b[1]+'</span></div><p class="small">'+b[2]+'</p><span class="badge unknown">SHI\'A</span></div>').join("")}
+if(c=="madhhab"){$("catnote").innerText="Mazhabobi, kowace da sunanta.";
+$("booklist").innerHTML="";
+$("extralist").innerHTML=MADHHAB.map((b,i)=>
+'<div class="card '+colors[i%4]+'"><b>Mazhabar '+b[0]+'</b><p>'+b[1]+'</p><p class="small">'+b[2]+"</p></div>").join("")}}
+cat("sunni",document.querySelector(".tabs span"));
+$("tariqalist").innerHTML=TARIQA.map((t,i)=>
+'<div class="card '+["c1","c2","c3","c4"][i%4]+'" onclick="libQuick(\''+t[4]+'\')" style="cursor:pointer">'+
+'<div class="row"><b>📿 '+t[0]+'</b><span style="font-size:18px">'+t[1]+'</span></div>'+
+'<p class="small">Wanda ya kafa: '+t[2]+'<br>Littattafai: '+t[3]+'</p>'+
+'<span class="badge hasan">Darika: '+t[0]+'</span></div>').join("");
+async function getJSON(url){if(cache[url])return cache[url];
+let r=await fetch(url);if(!r.ok)throw new Error(url);let j=await r.json();cache[url]=j;return j}
+async function getEdition(path){
+try{return await getJSON(API+path+".min.json")}
+catch(e){return await getJSON(API+path+".json")}}
+async function loadSurahs(){
+$("surahbody").innerHTML="";
+try{
+let j=await getJSON("https://api.alquran.cloud/v1/meta");
+$("surahlist").innerHTML=j.data.surahs.references.map((s,i)=>
+'<div class="card row '+["c1","c2","c3","c4"][i%4]+'" onclick="openSurah('+s.number+',\''+s.englishName.replace(/'/g,"")+'\')" style="cursor:pointer">'+
+'<span><b>'+s.number+". "+s.englishName+'</b><br><span class="small">'+s.englishNameTranslation+" • Ayoyi "+s.numberOfAyahs+'</span></span>'+
+'<span style="font-size:22px">'+s.name+'</span></div>').join("")}
+catch(e){$("surahlist").innerHTML="Bai loda ba"}}
+async function openSurah(n,name){
+let ed=$("qiraat").value,label=$("qiraat").selectedOptions[0].text;
+$("surahbody").innerHTML='<div class="mushaf">Ina bude '+name+"...</div>";
+try{
+let j=await getJSON("https://api.alquran.cloud/v1/surah/"+n+"/"+ed);
+$("surahbody").innerHTML='<div class="mushaf"><h2 style="text-align:center">'+name+
+'</h2><p class="small" style="text-align:center">Kiraa: '+label+'</p>'+
+j.data.ayahs.map(a=>'<span class="ayah">'+a.text+' <span class="ayahno">﴿'+a.numberInSurah+'﴾</span> </span>').join("")+
+'<div class="pageno">— Sura '+n+" —</div></div>";
+$("surahbody").scrollIntoView()}
+catch(e){$("surahbody").innerHTML='<div class="mushaf">Kiraar '+label+' ba ta loda ba. Ka gwada Hafs ko Warsh.</div>'}}
+async function openReader(id){
+let b=BOOKS.find(x=>x[0]==id);
+reader={book:id,name:b[1],bangare:"SUNNI",list:[],ara:{},page:0};
+$("readertitle").innerText=b[1];$("readerbangare").innerText="SUNNI";
+showPage("readerpage");
+$("readerbody").innerHTML='<div class="mushaf">Ina bude '+b[1]+'...</div>';
+try{
+let eng=await getEdition("eng-"+id);reader.list=eng.hadiths;
+try{let ara=await getEdition("ara-"+id);
+ara.hadiths.forEach(h=>reader.ara[h.hadithnumber]=h.text)}catch(e){}
+reader.page=Number(localStorage.getItem("page-"+id)||0);
+if(reader.page*PERPAGE>=reader.list.length)reader.page=0;
+renderReader()}
+catch(e){$("readerbody").innerHTML='<div class="mushaf">Bai loda ba</div>'}}
+async function openShiaReader(i){
+let b=SHIA[i];
+reader={book:b[3],name:b[0],bangare:"SHI'A",list:[],ara:{},page:0};
+$("readertitle").innerText=b[0];$("readerbangare").innerText="SHI'A";
+showPage("readerpage");
+$("readerbody").innerHTML='<div class="mushaf">Ina bude '+b[0]+'...</div>';
+try{
+let j=await getJSON("https://www.thaqalayn-api.net/api/"+b[3]);
+let arr=Array.isArray(j)?j:(j.data||j.hadiths||[]);
+if(!arr.length)throw 0;
+reader.list=arr.map(h=>({hadithnumber:h.id||"",
+text:h.englishText||h.text||"",arabicText:h.arabicText||"",
+_grade:shiaGrade(h),_dalili:shiaDalili(h)}));
+reader.page=0;renderReader()}
+catch(e){$("readerbody").innerHTML='<div class="mushaf"><b>'+b[0]+'</b><p>Thaqalayn ba ta amsa ba. Na bukatar API key.</p></div>'}}
+function shiaGrade(h){
+let g=JSON.stringify(h.gradings||h.grading||"").toLowerCase();
+if(g.includes("sahih"))return ["SAHIH","sahih","🟢"];
+if(g.includes("hasan"))return ["HASAN","hasan","🟡"];
+if(g.includes("daif")||g.includes("weak"))return ["DA'IF","daif","🔴"];
+return ["BA A TANTANCE BA","unknown","⚪"]}
+function shiaDalili(h){
+if(!h.gradings&&!h.grading)return "⚪ Dalili bai zo a maajiya ba.";
+return "Hukuncin malaman Shi'a: "+JSON.stringify(h.gradings||h.grading)}
+function renderReader(){
+let total=Math.ceil(reader.list.length/PERPAGE);
+let items=reader.list.slice(reader.page*PERPAGE,reader.page*PERPAGE+PERPAGE);
+if(!items.length)return;
+localStorage.setItem("page-"+reader.book,reader.page);
+$("readerprog").innerText=reader.name+" • Hadisi "+items[0].hadithnumber+" zuwa "+items[items.length-1].hadithnumber;
+$("readerbody").innerHTML='<div class="mushaf">'+
+items.map(h=>hadithItem(reader.name,reader.book,h,reader.bangare,
+reader.ara[h.hadithnumber]||h.arabicText||"")).join("")+
+'<div class="pageno">— Shafi '+(reader.page+1)+" / "+total+" —</div></div>";
+window.scrollTo(0,0)}
+function readerMove(d){
+let total=Math.ceil(reader.list.length/PERPAGE),n=reader.page+d;
+if(n<0)return alert("Shafi na farko ne");
+if(n>=total)return alert("Ka kai karshen littafin 🎉");
+reader.page=n;renderReader()}
+function readerStart(){reader.page=0;renderReader()}
+function readerGoto(){let n=Number($("gotono").value);
+let i=reader.list.findIndex(h=>Number(h.hadithnumber)==n);
+if(i<0)i=n-1;
+if(i<0||i>=reader.list.length)return alert("Ba a samu ba");
+reader.page=Math.floor(i/PERPAGE);renderReader()}
+function termsFor(raw){
+let terms=[];
+Object.keys(TOPICS).forEach(k=>{if(raw.includes(k))terms=terms.concat(TOPICS[k])});
+if(!terms.length)terms=raw.split(/\s+/).filter(w=>w.length>2);
+return [...new Set(terms)]}
+async function relatedSearch(raw){
+let terms=termsFor(raw),results=[];
+for(let bid of ["bukhari","muslim","abudawud","tirmidhi"]){
+try{
+let j=await getEdition("eng-"+bid);
+let name=BOOKS.find(b=>b[0]==bid)[1];
+j.hadiths.forEach(h=>{
+let t=h.text.toLowerCase(),score=0;
+terms.forEach(term=>{if(t.includes(term))score++});
+if(score>0)results.push({score:score,book:bid,name:name,h:h})});
+}catch(e){}}
+results.sort((a,b)=>b.score-a.score);
+return {terms:terms,results:results}}
+function quick(w){$("aiq").value=w;aiSearch()}
+async function aiSearch(){
+let raw=$("aiq").value.trim().toLowerCase();if(!raw)return;
+$("airesults").innerHTML="<p class='small'>🔍 Ina nema...</p>";
+let r=await relatedSearch(raw);
+$("airesults").innerHTML="<p class='small'>An samu <b>"+r.results.length+"</b></p>"+
+'<div class="mushaf">'+r.results.slice(0,10).map(x=>
+hadithItem(x.name,x.book,x.h,"SUNNI","")).join("")+"</div>"}
+function libQuick(q){navGo("librarypage",3);$("libq").value=q;searchLibrary()}
+async function searchLibrary(){
+let q=$("libq").value.trim();if(!q)return;
+$("libresults").innerHTML="Ina nema a babban laburare...";
+try{
+let url="https://archive.org/advancedsearch.php?q="+encodeURIComponent(q+" AND mediatype:texts")+
+"&fl[]=identifier&fl[]=title&fl[]=creator&fl[]=language&rows=20&output=json";
+let j=await getJSON(url);
+$("libresults").innerHTML="<p class='small'>An samu <b>"+j.response.numFound+"</b></p>"+
+j.response.docs.map((d,i)=>'<div class="card '+["c1","c2","c3","c4"][i%4]+'"><b>📕 '+(d.title||"")+'</b>'+
+'<p class="small">'+(d.creator||"")+" • "+(d.language||"")+'</p>'+
+'<a href="https://archive.org/details/'+d.identifier+'" target="_blank">📖 Bude littafin</a></div>').join("")}
+catch(e){$("libresults").innerHTML="Bai loda ba"}}
+let deferredInstall=null;
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredInstall=e});
+window.addEventListener("appinstalled",()=>{$("installBtn").style.display="none"});
+async function installApp(){
+if(deferredInstall){deferredInstall.prompt();
+let r=await deferredInstall.userChoice;
+if(r.outcome=="accepted")$("installBtn").style.display="none";
+deferredInstall=null}
+else alert("Ka danna ⋮ a sama dama na Chrome, sannan ka danna Install app ko Add to Home screen. Idan ya ce already installed, app din ya riga ya shiga wayarka.")}
+</script></body></html>
